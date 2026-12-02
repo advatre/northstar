@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f8fc"><meta name="description" content="A calm, simple starting point for Google searches.">
+<title>Northstar — Google Search</title>
+<style>
+:root{color-scheme:light;--ink:#17213a;--muted:#707b92;--blue:#3563e9;--page:#f7f8fc}
+*{box-sizing:border-box}body{min-height:100vh;margin:0;display:flex;flex-direction:column;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 34%,#dee7ffb3,transparent 36rem),radial-gradient(ellipse at 8% 0%,#efe7ff8c,transparent 27rem),var(--page)}
+a{color:inherit}.topbar{width:min(100% - 56px,1160px);height:92px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.brand{display:inline-flex;gap:12px;align-items:center;text-decoration:none}.brand-mark{width:38px;height:38px}.brand-name{display:block;font-size:16px;line-height:1.1;font-weight:750;letter-spacing:-.045em}.brand-caption{display:block;margin-top:4px;color:#8992a6;font-size:9px;font-weight:750;letter-spacing:.17em}
+.top-link{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 15px;border:1px solid #e5e8f0;border-radius:999px;background:#ffffffbd;color:#47536d;font-size:13px;font-weight:650;text-decoration:none;transition:.18s}.top-link:hover{transform:translateY(-1px);border-color:#cbd5f4;background:white}.top-link svg{width:15px;height:15px}
+main{width:min(100% - 40px,780px);flex:1;margin:0 auto;padding:clamp(74px,13vh,132px) 0 76px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:23px;color:#65718a;font-size:10px;font-weight:750;letter-spacing:.17em}.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:#69b998;box-shadow:0 0 0 4px #69b99820}
+h1{margin:0;font-size:clamp(39px,6vw,62px);line-height:1.07;font-weight:720;letter-spacing:-.065em}h1 span{color:#7283b9}.intro{max-width:460px;margin:18px auto 35px;color:var(--muted);font-size:16px;line-height:1.65}
+.search-card{width:100%;padding:11px;border:1px solid #e2e6f1e6;border-radius:22px;background:#ffffffe0;box-shadow:0 22px 70px #293e701c,0 3px 12px #293e700a;text-align:left;backdrop-filter:blur(16px)}
+.search-row{min-height:62px;display:flex;align-items:center;gap:14px;padding:0 7px 0 14px}.search-icon{width:21px;height:21px;flex:none;color:#8792a8}
+#query{width:100%;min-width:0;height:58px;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:16px}#query::placeholder{color:#a0a8b8}
+.submit{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:10px;min-width:126px;height:48px;padding:0 17px;border:0;border-radius:14px;background:var(--blue);color:white;cursor:pointer;font:inherit;font-size:14px;font-weight:700;box-shadow:0 5px 12px #3563e933;transition:.16s}.submit:hover{transform:translateY(-1px);background:#244fcf;box-shadow:0 7px 17px #3563e940}.submit svg{width:17px;height:17px}
+.search-options{display:flex;gap:5px;margin:7px 5px 0;padding-top:10px;border-top:1px solid #f0f1f6}.mode{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#78839a;cursor:pointer;font:inherit;font-size:12px;font-weight:650;transition:.16s}.mode:hover{background:#f4f6fb;color:#45516b}.mode[aria-pressed="true"]{background:#edf2ff;color:#315bd2}.mode svg{width:15px;height:15px}
+.search-hint{min-height:18px;margin:11px 4px 1px;color:#8a94a7;font-size:11px}.examples{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:9px;margin-top:28px}.examples-label{margin-right:2px;color:#8992a4;font-size:12px}
+.example{padding:8px 12px;border:1px solid #e6e9f1;border-radius:999px;background:#ffffff8c;color:#66728b;cursor:pointer;font:inherit;font-size:11px;transition:.16s}.example:hover{border-color:#ccd6f5;background:white;color:#3656ad}
+.trust-note{display:inline-flex;align-items:center;gap:9px;margin-top:48px;padding:12px 15px;border:1px solid #e2e6f1e6;border-radius:13px;background:#ffffff85;color:#7b859a;font-size:11px;line-height:1.5;text-align:left}.trust-note svg{width:17px;height:17px;flex:none;color:#8290b2}
+footer{min-height:68px;display:flex;align-items:center;justify-content:center;padding:14px 24px;color:#929aac;font-size:11px;text-align:center}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #3563e966;outline-offset:3px}
+@media(max-width:560px){.topbar{width:min(100% - 32px,1160px);height:76px}.brand-mark{width:34px;height:34px}.top-link{min-height:38px;padding:0 12px;font-size:12px}main{width:min(100% - 30px,780px);padding-top:82px}.intro{margin:15px auto 27px;font-size:14px}.search-card{padding:8px;border-radius:18px}.search-row{min-height:56px;gap:9px;padding:0 4px 0 9px}#query{height:54px;font-size:14px}.submit{min-width:48px;width:48px;height:45px;padding:0;border-radius:13px}.submit span{display:none}.search-options{gap:2px;margin-left:0;margin-right:0}.mode{flex:1;justify-content:center;gap:5px;padding:0 5px;font-size:11px}.examples{gap:7px;margin-top:22px}.examples-label{flex-basis:100%;margin-bottom:2px}.trust-note{max-width:100%;margin-top:36px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style></head><body>
+<header class="topbar">
+<a class="brand" href="./" aria-label="Northstar Search home">
+<svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="13" fill="#EEF2FF"/><path d="M20 7.5 23.7 16.3 32.5 20l-8.8 3.7L20 32.5l-3.7-8.8L7.5 20l8.8-3.7L20 7.5Z" fill="#4569E8"/><circle cx="20" cy="20" r="3.1" fill="white"/></svg>
+<span><span class="brand-name">northstar</span><span class="brand-caption">SEARCH, YOUR WAY</span></span></a>
+<a class="top-link" href="https://www.google.com/" target="_blank" rel="noopener noreferrer">Open Google <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.2 4.8M5.5 4.8h5.7v5.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</header>
+<main>
+<div class="eyebrow"><span class="eyebrow-dot"></span> READY WHEN YOU ARE</div>
+<h1>Where will curiosity<br><span>take you today?</span></h1>
+<p class="intro">A simple place to start. Search the web with Google in just a few keystrokes.</p>
+<section class="search-card" aria-label="Google search">
+<form id="search-form" action="https://www.google.com/search" method="get" target="_blank" rel="noopener">
+<div class="search-row">
+<svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4.3 4.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+<label class="sr-only" for="query">Search Google</label><input id="query" name="q" type="search" placeholder="What are you looking for?" autocomplete="off" spellcheck="false" required><input id="tbm" name="tbm" type="hidden" disabled>
+<button class="submit" type="submit"><span>Search</span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11M10 5l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<div class="search-options" role="group" aria-label="Search category">
+<button class="mode" type="button" data-mode="web" aria-pressed="true"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M2.8 9h12.4M9 2.5c1.6 1.7 2.4 3.9 2.4 6.5s-.8 4.8-2.4 6.5C7.4 13.8 6.6 11.6 6.6 9S7.4 4.2 9 2.5Z" stroke="currentColor" stroke-width="1.1"/></svg>Web</button>
+<button class="mode" type="button" data-mode="images" aria-pressed="false"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="2" y="2.5" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.3"/><circle cx="6.2" cy="6.5" r="1.3" stroke="currentColor" stroke-width="1.2"/><path d="m3 13 3.7-3.6 2.5 2.2 2.1-1.8 3.7 3.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Images</button>
+<button class="mode" type="button" data-mode="news" aria-pressed="false"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 3.5h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-10a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.3"/><path d="M6 6.5h6M6 9h6M6 11.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>News</button>
+<button class="mode" type="button" data-mode="maps" aria-pressed="false"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m9 15.5 4.1-4.2a5.8 5.8 0 1 0-8.2 0L9 15.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="9" cy="8" r="1.8" stroke="currentColor" stroke-width="1.2"/></svg>Maps</button>
+</div></form><div class="search-hint" id="search-hint" aria-live="polite">Press Enter or select Search to open Google results in a new tab.</div>
+</section>
+<div class="examples" aria-label="Example searches"><span class="examples-label">A few ideas to get started</span><button class="example" type="button" data-query="weather near me">weather near me</button><button class="example" type="button" data-query="easy weeknight recipes">easy weeknight recipes</button><button class="example" type="button" data-query="things to do this weekend">things to do this weekend</button></div>
+<div class="trust-note"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7.4" stroke="currentColor" stroke-width="1.3"/><path d="M10 9v4.1M10 6.3v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Searches open directly on Google. Your browser settings, add-ons, and device policies still apply.</div>
+</main><footer>Northstar Search&nbsp; · &nbsp;A quieter starting point for Google.</footer>
+<script>
+(function(){
+var form=document.getElementById("search-form"),query=document.getElementById("query"),tbm=document.getElementById("tbm"),hint=document.getElementById("search-hint");
+var modes=Array.prototype.slice.call(document.querySelectorAll(".mode")),activeMode="web",googleModes={images:"isch",news:"nws"};
+modes.forEach(function(button){button.addEventListener("click",function(){activeMode=button.getAttribute("data-mode");modes.forEach(function(item){item.setAttribute("aria-pressed",item===button?"true":"false");});if(googleModes[activeMode]){tbm.value=googleModes[activeMode];tbm.disabled=false;hint.textContent="Press Enter or select Search to open Google "+activeMode+" in a new tab.";}else{tbm.value="";tbm.disabled=true;hint.textContent=activeMode==="maps"?"Press Enter or select Search to open Google Maps in a new tab.":"Press Enter or select Search to open Google results in a new tab.";}});});
+form.addEventListener("submit",function(event){if(activeMode!=="maps")return;event.preventDefault();var value=query.value.trim();if(!value){query.focus();return;}window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(value),"_blank","noopener,noreferrer");});
+document.querySelectorAll(".example").forEach(function(button){button.addEventListener("click",function(){query.value=button.getAttribute("data-query");query.focus();if(typeof form.requestSubmit==="function")form.requestSubmit();else form.submit();});});
+}());
+</script></body></html>
